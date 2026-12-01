@@ -178,15 +178,16 @@ apply_desktop_displays() {
   frag="$(mktemp -d)"
   cat > "$frag/outputs" <<'SWAY'
 # Monitores: login/reload = so o LG 4K (modo work). $mod+Shift+f religa o ASUS
-output HDMI-A-1 enable position 2560 0
+# LG 4K fixo no modo CEA 60.000Hz: o preferido do EDID (59.997Hz) fica em loop de hotplug no HDMI/nouveau
+output HDMI-A-1 enable mode 3840x2160@60.000Hz position 2560 0
 output DP-1 mode 2560x1440@164.999Hz position 0 0
 output DP-1 disable
 SWAY
   cat > "$frag/binds" <<'SWAY'
 
     # Monitores: work = so o LG 4K / fun = ASUS + LG
-    bindsym $mod+Shift+w output HDMI-A-1 enable, output DP-1 disable
-    bindsym $mod+Shift+f output HDMI-A-1 enable position 2560 0, output DP-1 enable mode 2560x1440@164.999Hz position 0 0
+    bindsym $mod+Shift+w output HDMI-A-1 enable mode 3840x2160@60.000Hz, output DP-1 disable
+    bindsym $mod+Shift+f output HDMI-A-1 enable mode 3840x2160@60.000Hz position 2560 0, output DP-1 enable mode 2560x1440@164.999Hz position 0 0
 SWAY
   sed -i -E \
     -e "/^# Fallback acima;/r $frag/outputs" \
